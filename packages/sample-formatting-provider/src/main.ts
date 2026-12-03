@@ -9,12 +9,10 @@ const main = async (): Promise<void> => {
         .map((line) => {
           const trimmed = line.trim()
           const equals = trimmed.indexOf('=')
-          if (equals <= 0) return trimmed
-          return `${trimmed.slice(0, equals).trimEnd()} = ${trimmed.slice(equals + 1).trimStart()}`
+          return equals <= 0 ? trimmed : `${trimmed.slice(0, equals).trimEnd()} = ${trimmed.slice(equals + 1).trimStart()}`
         })
         .join('\n')
-      if (formatted === document.text) return []
-      return [{ endOffset: document.text.length, inserted: formatted, startOffset: 0 }]
+      return formatted === document.text ? [] : [{ endOffset: document.text.length, inserted: formatted, startOffset: 0 }]
     },
     id: 'sample-formatting',
     languageId: 'plaintext',

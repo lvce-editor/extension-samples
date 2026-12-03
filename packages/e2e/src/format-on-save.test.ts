@@ -23,19 +23,22 @@ for (const restoredDraft of [false, true]) {
       }, files)
     }
     await page.goto('/extension-samples/hover-provider/')
-    await expect(page.locator('body')).toHaveAttribute('data-playground-ready', 'true', { timeout: 30_000 })
+    const targetLocator = page.locator('body')
+    await expect(targetLocator).toHaveAttribute('data-playground-ready', 'true', { timeout: 30_000 })
     const source = page.locator('#source-ide')
     const editor = source.locator('.Editor')
-    await editor.locator('.EditorRow').first().click()
+    await editor.locator('.EditorRow').nth(0).click()
     await editor.locator('textarea').focus()
     await page.keyboard.press('ControlOrMeta+Home')
     await expect.poll(() => sourceSelections(page)).toEqual([0, 0, 0, 0])
     await page.keyboard.insertText('const message={text:"formatted on save"};')
     await expect.poll(() => sourceSelections(page)).toEqual([0, 41, 0, 41])
     await page.keyboard.press('Enter')
-    await expect(editor.locator('.EditorRow').first()).toHaveText('const message={text:"formatted on save"};')
+    const editorRow = editor.locator('.EditorRow').nth(0)
+    await expect(editorRow).toHaveText('const message={text:"formatted on save"};')
     await page.keyboard.press('ControlOrMeta+s')
-    await expect(editor.locator('.EditorRow').first()).toHaveText("const message = { text: 'formatted on save' }")
+    const editorRow2 = editor.locator('.EditorRow').nth(0)
+    await expect(editorRow2).toHaveText("const message = { text: 'formatted on save' }")
     await expect
       .poll(() =>
         page.evaluate(() => {
@@ -44,16 +47,20 @@ for (const restoredDraft of [false, true]) {
         }),
       )
       .toBe("const message = { text: 'formatted on save' }")
-    await expect(page.locator('body')).toHaveAttribute('data-preview-revision', '2')
-    await expect(page.locator('#preview-status')).toHaveText('Preview ready')
+    const targetLocator2 = page.locator('body')
+    await expect(targetLocator2).toHaveAttribute('data-preview-revision', '2')
+    const previewStatus = page.locator('#preview-status')
+    await expect(previewStatus).toHaveText('Preview ready')
     await page.reload()
-    await expect(editor.locator('.EditorRow').first()).toHaveText("const message = { text: 'formatted on save' }", { timeout: 30_000 })
+    const editorRow3 = editor.locator('.EditorRow').nth(0)
+    await expect(editorRow3).toHaveText("const message = { text: 'formatted on save' }", { timeout: 30_000 })
   })
 }
 
 test('uses edited package settings for the next save', async ({ page }) => {
   await page.goto('/extension-samples/hover-provider/')
-  await expect(page.locator('body')).toHaveAttribute('data-playground-ready', 'true', { timeout: 30_000 })
+  const targetLocator3 = page.locator('body')
+  await expect(targetLocator3).toHaveAttribute('data-playground-ready', 'true', { timeout: 30_000 })
   const source = page.locator('#source-ide')
   await source.getByRole('treeitem', { exact: true, name: 'package.json' }).click()
   await expect(source.getByRole('tab', { exact: true, name: 'package.json Close' })).toHaveAttribute('aria-selected', 'true')
@@ -65,7 +72,8 @@ test('uses edited package settings for the next save', async ({ page }) => {
   await page.keyboard.press('ControlOrMeta+a')
   await page.keyboard.insertText(JSON.stringify(packageJson))
   await page.keyboard.press('ControlOrMeta+s')
-  await expect(page.locator('body')).toHaveAttribute('data-preview-revision', '2')
+  const targetLocator4 = page.locator('body')
+  await expect(targetLocator4).toHaveAttribute('data-preview-revision', '2')
   expect(
     await page.evaluate(
       () => JSON.parse(JSON.parse(globalThis.localStorage.getItem('extension-samples:workspace:hover-provider')!)['/package.json']).prettier,
@@ -78,6 +86,8 @@ test('uses edited package settings for the next save', async ({ page }) => {
   await page.keyboard.insertText("const message={text:'custom settings'}")
   await page.keyboard.press('Enter')
   await page.keyboard.press('ControlOrMeta+s')
-  await expect(source.locator('.EditorRow').first()).toHaveText('const message = { text: "custom settings" };')
-  await expect(page.locator('body')).toHaveAttribute('data-preview-revision', '3')
+  const editorRow4 = source.locator('.EditorRow').nth(0)
+  await expect(editorRow4).toHaveText('const message = { text: "custom settings" };')
+  const targetLocator5 = page.locator('body')
+  await expect(targetLocator5).toHaveAttribute('data-preview-revision', '3')
 })

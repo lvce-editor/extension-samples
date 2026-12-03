@@ -8,10 +8,12 @@ test('diagnostic sample skips evaluation until editing and clears diagnostics on
     if (evaluationWorker.test(request.url())) requests.push(request.url())
   })
   await page.goto('/extension-samples/diagnostic-provider/')
-  await expect(page.locator('body')).toHaveAttribute('data-playground-ready', 'true', { timeout: 30_000 })
+  const targetLocator = page.locator('body')
+  await expect(targetLocator).toHaveAttribute('data-playground-ready', 'true', { timeout: 30_000 })
   const source = page.locator('#source-ide .Editor')
   const diagnostics = source.locator('.LayerDiagnostics .DiagnosticError')
-  await expect(page.locator('#preview-ide .DiagnosticError')).toHaveCount(2)
+  const diagnosticError = page.locator('#preview-ide .DiagnosticError')
+  await expect(diagnosticError).toHaveCount(2)
   await expect(diagnostics).toHaveCount(0)
   // Explicitly request diagnostics to synchronize with the hash check.
   const original = await page.request.get('/extension-samples/samples/diagnostic-provider/files.json')
@@ -46,5 +48,6 @@ test('a restored edited draft is linted instead of added to ignored hashes', asy
   files['/src/main.ts'] += '\nexport type Unsafe = any\n'
   await page.addInitScript((files) => localStorage.setItem('extension-samples:workspace:diagnostic-provider', JSON.stringify(files)), files)
   await page.goto('/extension-samples/diagnostic-provider/')
-  await expect(page.locator('#source-ide .LayerDiagnostics .DiagnosticError')).toHaveCount(1, { timeout: 30_000 })
+  const diagnosticError2 = page.locator('#source-ide .LayerDiagnostics .DiagnosticError')
+  await expect(diagnosticError2).toHaveCount(1, { timeout: 30_000 })
 })

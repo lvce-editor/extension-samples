@@ -1,14 +1,16 @@
 {
   "extends": "../../tsconfig.json",
   "compilerOptions": {
+    "noFallthroughCasesInSwitch": true,
+    "libReplacement": false,
     "allowImportingTsExtensions": true,
     "assumeChangesOnlyAffectDirectDependencies": true,
     "composite": true,
     "exactOptionalPropertyTypes": true,
     "forceConsistentCasingInFileNames": true,
     "lib": ["esnext", "dom"],
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
     "noEmit": true,
     "noImplicitAny": true,
     "noImplicitReturns": true,

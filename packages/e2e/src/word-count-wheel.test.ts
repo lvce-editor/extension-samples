@@ -70,7 +70,8 @@ test('word count editors keep passive wheel listeners and scroll after rebuild a
   })
 
   await page.goto('/extension-samples/word-count/')
-  await expect(page.locator('body')).toHaveAttribute('data-playground-ready', 'true', { timeout: 30_000 })
+  const targetLocator = page.locator('body')
+  await expect(targetLocator).toHaveAttribute('data-playground-ready', 'true', { timeout: 30_000 })
   await expectPassiveWheelListeners(page)
   await expectBothEditorsToScroll(page)
 
@@ -81,7 +82,8 @@ test('word count editors keep passive wheel listeners and scroll after rebuild a
   await page.keyboard.press('ControlOrMeta+a')
   await page.keyboard.insertText(`${files['/src/main.ts']}\n// Rebuild the sample.\n`)
   await page.keyboard.press('ControlOrMeta+s')
-  await expect(page.locator('body')).toHaveAttribute('data-preview-revision', '2')
+  const targetLocator2 = page.locator('body')
+  await expect(targetLocator2).toHaveAttribute('data-preview-revision', '2')
   await expectPassiveWheelListeners(page)
   await source.locator('.Editor textarea').focus()
   await page.keyboard.press('ControlOrMeta+End')
@@ -91,8 +93,10 @@ test('word count editors keep passive wheel listeners and scroll after rebuild a
   await expectBothEditorsToScroll(page)
 
   await resetSample(page)
-  await expect(page.locator('body')).toHaveAttribute('data-playground-ready', 'true', { timeout: 30_000 })
-  await expect(page.locator('body')).toHaveAttribute('data-preview-revision', '1')
+  const targetLocator3 = page.locator('body')
+  await expect(targetLocator3).toHaveAttribute('data-playground-ready', 'true', { timeout: 30_000 })
+  const targetLocator4 = page.locator('body')
+  await expect(targetLocator4).toHaveAttribute('data-preview-revision', '1')
   await expectPassiveWheelListeners(page)
   await expectBothEditorsToScroll(page)
   expect(wheelViolations).toEqual([])

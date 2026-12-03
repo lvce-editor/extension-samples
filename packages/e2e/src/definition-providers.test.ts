@@ -8,7 +8,8 @@ for (const sample of [
 ]) {
   test(`${sample.route} navigates to its declaration and handles unknown symbols`, async ({ page }) => {
     await page.goto(`/extension-samples/${sample.route}/`)
-    await expect(page.locator('#preview-status')).toHaveText('Preview ready', { timeout: 30_000 })
+    const previewStatus = page.locator('#preview-status')
+    await expect(previewStatus).toHaveText('Preview ready', { timeout: 30_000 })
     const editor = page.locator('#preview-ide .Editor')
     const source = page.locator('#source-ide .Editor')
     const sourceText = await source.locator('.EditorRow').allTextContents()
@@ -23,11 +24,14 @@ for (const sample of [
     await editor.locator('textarea').focus()
     await navigate()
     await editor.locator('textarea').focus()
-    await expect(editor.locator('.EditorCursor')).toHaveCSS('translate', firstLineCursor)
+    const editorCursor = editor.locator('.EditorCursor')
+    await expect(editorCursor).toHaveCSS('translate', firstLineCursor)
     // Inserting at the resulting cursor proves the action reached the declaration.
     await page.keyboard.insertText('new_')
-    await expect(editor.locator('.EditorRow').first()).toHaveText(sample.declaration)
-    await expect(source.locator('.EditorRow')).toHaveText(sourceText)
+    const editorRow = editor.locator('.EditorRow').nth(0)
+    await expect(editorRow).toHaveText(sample.declaration)
+    const editorRow2 = source.locator('.EditorRow')
+    await expect(editorRow2).toHaveText(sourceText)
     await page.keyboard.press('ControlOrMeta+z')
     await page.keyboard.press('ControlOrMeta+End')
     await page.keyboard.press('ArrowUp')
@@ -42,6 +46,7 @@ for (const sample of [
       await renderer.executeShortcut('Application.execute', 'preview', 'GetActiveEditor.getSelections')
     })
     await navigate()
-    await expect(page.locator('#preview-ide .EditorMessage')).toContainText(sample.missing)
+    const editorMessage = page.locator('#preview-ide .EditorMessage')
+    await expect(editorMessage).toContainText(sample.missing)
   })
 }

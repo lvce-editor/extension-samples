@@ -3,7 +3,8 @@ import { expect, test } from '@playwright/test'
 for (const sample of ['source-control-provider', 'sidebar-counter', 'file-system-provider']) {
   test(`resizes the ${sample} preview without closing either sidebar`, async ({ page }) => {
     await page.goto(`/extension-samples/${sample}/`)
-    await expect(page.locator('body')).toHaveAttribute('data-playground-ready', 'true', { timeout: 30_000 })
+    const targetLocator = page.locator('body')
+    await expect(targetLocator).toHaveAttribute('data-playground-ready', 'true', { timeout: 30_000 })
     const preview = page.locator('#preview-ide')
     const source = page.locator('#source-ide')
     const originalPreview = (await preview.boundingBox())!
@@ -16,9 +17,12 @@ for (const sample of ['source-control-provider', 'sidebar-counter', 'file-system
     await page.mouse.move(x + 100, y, { steps: 10 })
     await page.mouse.up()
     await expect.poll(async () => (await preview.boundingBox())!.width).toBeLessThan(originalPreview.width - 90)
-    await expect(preview.locator('.SideBar')).toBeVisible()
-    await expect(source.locator('.SideBar')).toBeVisible()
-    await expect(preview.locator('.Editor')).toHaveCount(1)
+    const sideBar = preview.locator('.SideBar')
+    await expect(sideBar).toBeVisible()
+    const sideBar2 = source.locator('.SideBar')
+    await expect(sideBar2).toBeVisible()
+    const editor = preview.locator('.Editor')
+    await expect(editor).toHaveCount(1)
 
     const divider = page.getByRole('separator', { name: 'Resize source and preview' })
     await divider.focus()
@@ -26,7 +30,8 @@ for (const sample of ['source-control-provider', 'sidebar-counter', 'file-system
     await expect.poll(async () => (await preview.boundingBox())!.width).toBeGreaterThan(originalPreview.width - 90)
     await divider.dblclick()
     await expect.poll(async () => Math.abs((await preview.boundingBox())!.width - originalPreview.width)).toBeLessThan(2)
-    await expect(preview.locator('.SideBar')).toBeVisible()
+    const sideBar3 = preview.locator('.SideBar')
+    await expect(sideBar3).toBeVisible()
 
     await divider.focus()
     await page.keyboard.press('Home')
@@ -37,8 +42,10 @@ for (const sample of ['source-control-provider', 'sidebar-counter', 'file-system
     await expect(divider).toHaveJSProperty('ariaValueNow', '80')
     await page.keyboard.press('ArrowRight')
     await expect(divider).toHaveJSProperty('ariaValueNow', '80')
-    await expect(preview.locator('.SideBar')).toBeVisible()
-    await expect(source.locator('.SideBar')).toBeVisible()
+    const sideBar4 = preview.locator('.SideBar')
+    await expect(sideBar4).toBeVisible()
+    const sideBar5 = source.locator('.SideBar')
+    await expect(sideBar5).toBeVisible()
 
     for (const root of [source, preview]) {
       // The divider updates immediately; embedded layout follows via ResizeObserver.

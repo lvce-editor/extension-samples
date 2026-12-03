@@ -1,6 +1,8 @@
 {
   "extends": "../tsconfig.json",
   "compilerOptions": {
+    "noFallthroughCasesInSwitch": true,
+    "libReplacement": false,
     "allowImportingTsExtensions": true,
     "assumeChangesOnlyAffectDirectDependencies": true,
     "exactOptionalPropertyTypes": true,

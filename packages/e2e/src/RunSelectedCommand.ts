@@ -4,7 +4,8 @@ import { focusEditor } from './FocusEditor.ts'
 const activeQuickPickItem = /\bQuickPickItemActive\b/
 
 export const runSelectedCommand = async (page: Page, label: string): Promise<void> => {
-  await expect(page.locator('body')).toHaveAttribute('data-playground-ready', 'true', { timeout: 30_000 })
+  const targetLocator = page.locator('body')
+  await expect(targetLocator).toHaveAttribute('data-playground-ready', 'true', { timeout: 30_000 })
   await focusEditor(page)
   await page.keyboard.press('ControlOrMeta+Shift+p')
   const input = page.locator('#preview-ide .QuickPick input')

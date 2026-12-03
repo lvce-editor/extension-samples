@@ -41,7 +41,7 @@ const toAttributes = (attributes: ElementNode['attrs']): Record<string, unknown>
   const result: Record<string, unknown> = {}
   for (const attribute of attributes) {
     const isSafeUrl = (attribute.name !== 'href' && attribute.name !== 'src') || !javascriptUrl.test(attribute.value)
-    if (allowedAttributes.has(attribute.name) && isSafeUrl) {
+    if (isSafeUrl && allowedAttributes.has(attribute.name)) {
       result[attribute.name === 'class' ? 'className' : attribute.name] = attribute.value
     }
   }
@@ -77,10 +77,12 @@ const convert = (children: readonly Node[], errors: string[]): ConvertedChildren
   let childCount = 0
   for (const child of children) {
     const converted = convertChild(child, errors)
-    if (converted) {
-      nodes.push(...converted.nodes)
-      childCount += converted.childCount
+    if (!converted) {
+      continue
     }
+
+    nodes.push(...converted.nodes)
+    childCount += converted.childCount
   }
   return { childCount, nodes }
 }

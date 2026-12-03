@@ -27,7 +27,7 @@ export const prepareRename = (document: TextDocument, offset: number): { readonl
 export const provideRename = (document: TextDocument, offset: number, newName: string): RenameResult => {
   const words = document.text.matchAll(identifierPattern).toArray()
   const word = getRenameWord(document, offset)?.[0]
-  if (!word || !validNamePattern.test(newName) || newName === 'let' || newName === 'print') {
+  if (!word || newName === 'let' || newName === 'print' || !validNamePattern.test(newName)) {
     return { canRename: false, edits: [] }
   }
   return {

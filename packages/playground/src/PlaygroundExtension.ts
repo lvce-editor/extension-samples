@@ -79,16 +79,17 @@ const main = async (): Promise<void> => {
       status = nextStatus || status
       void refresh()
     }
-    if (data.type === 'status' && applicationId === 'preview' && typeof data.status === 'string') {
+    if (applicationId === 'preview' && data.type === 'status' && typeof data.status === 'string') {
       const { status: nextStatus } = data
       status = nextStatus
       void refresh()
     }
-    if (data.type === 'samples' && data.requestId && Array.isArray(data.samples)) {
-      const resolver = pendingSampleRequests.get(data.requestId)
-      pendingSampleRequests.delete(data.requestId)
-      resolver?.(data.samples)
+    if (data.type !== 'samples' || !data.requestId || !Array.isArray(data.samples)) {
+      return
     }
+    const resolver = pendingSampleRequests.get(data.requestId)
+    pendingSampleRequests.delete(data.requestId)
+    resolver?.(data.samples)
   })
 
   const getSamples = (): Promise<readonly Sample[]> => {

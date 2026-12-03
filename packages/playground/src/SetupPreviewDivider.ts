@@ -14,7 +14,7 @@ export const setupPreviewDivider = (): void => {
     if (width > dividerWidth) resize(((event.clientX - left - dividerWidth / 2) / (width - dividerWidth)) * 100)
   }
   divider.addEventListener('pointerdown', (event) => {
-    if (event.button !== 0 || pointerId !== undefined) return
+    if (pointerId !== undefined || event.button !== 0) return
     event.preventDefault()
     ;({ pointerId } = event)
     divider.setPointerCapture(pointerId)

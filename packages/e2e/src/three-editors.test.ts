@@ -3,7 +3,8 @@ import { runCommand } from './RunCommand.ts'
 
 test('opens three sample files side by side and reuses the columns on repeat', async ({ page }) => {
   await page.goto('/extension-samples/three-editors/')
-  await expect(page.locator('body')).toHaveAttribute('data-playground-ready', 'true', { timeout: 30_000 })
+  const targetLocator = page.locator('body')
+  await expect(targetLocator).toHaveAttribute('data-playground-ready', 'true', { timeout: 30_000 })
 
   const groups = page.locator('#preview-ide .EditorGroup')
   const htmlGroup = groups.nth(0)
