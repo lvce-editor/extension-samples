@@ -23,7 +23,7 @@ class BinaryFileError extends Error {
 const prefix = 'sample-source://'
 const memoryUri = (uri: string): string => uri.replace(prefix, 'memfs://')
 const assertWritable = (uri: string): void => {
-  if (isGenerated(uri) || uri === 'sample-source:///sample') throw new Error('Generated files are read-only')
+  if (uri === 'sample-source:///sample' || isGenerated(uri)) throw new Error('Generated files are read-only')
   if (binaryDirectories.some((directory) => directory === uri || directory.startsWith(`${uri}/`) || uri.startsWith(`${directory}/`)))
     throw new Error('Installed binaries are read-only')
 }

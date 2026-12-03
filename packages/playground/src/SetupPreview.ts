@@ -22,7 +22,7 @@ export const setupPreview = async (source: string | undefined, workspace: string
     const module = await import(url)
     const setup = reload ? module.reloadPreview : module.setupPreview
     if (reload && setup === undefined) return
-    if (typeof setup !== 'function') throw new Error('Export a setupPreview function from .lvce/setup-preview.js')
+    if (typeof setup !== 'function') throw new TypeError('Export a setupPreview function from .lvce/setup-preview.js')
     const context: PreviewContext = {
       executeCommand: (command, ...args) => execute('ExtensionHost.executeCommand', command, ...args),
       openFile: (path) => execute('Main.openUri', `${workspace.replace(trailingSlash, '')}/${path.replace(leadingSlash, '')}`),

@@ -5,7 +5,8 @@ const nonEmptyLine = /\S/
 
 test('build artifact cache reads back its blob and removes the temporary entry', async ({ page }) => {
   await page.goto('/extension-samples/output-channel/')
-  await expect(page.locator('#preview-status')).toHaveText('Preview ready', { timeout: 30_000 })
+  const previewStatus = page.locator('#preview-status')
+  await expect(previewStatus).toHaveText('Preview ready', { timeout: 30_000 })
   const lines = page.locator('#preview-ide .OutputContent > .Line').filter({ hasText: nonEmptyLine })
   await runCommand(page, 'Sample: Cache Build Artifact')
   await expect(lines).toHaveText([
@@ -15,5 +16,6 @@ test('build artifact cache reads back its blob and removes the temporary entry',
   ])
   await runCommand(page, 'Sample: Cache Build Artifact')
   await expect(lines).toHaveCount(5)
-  await expect(lines.last()).toHaveText('Artifact removed: true')
+  const lastLine = lines.nth(-1)
+  await expect(lastLine).toHaveText('Artifact removed: true')
 })

@@ -2,7 +2,8 @@ import { expect, test } from '@playwright/test'
 
 test('anchors Explorer menus to the owning embedded IDE after resizing and page offsets', async ({ page }) => {
   await page.goto('/extension-samples/hello-world/')
-  await expect(page.locator('body')).toHaveAttribute('data-playground-ready', 'true', { timeout: 30_000 })
+  const targetLocator = page.locator('body')
+  await expect(targetLocator).toHaveAttribute('data-playground-ready', 'true', { timeout: 30_000 })
   const menu = page.getByRole('menu')
   const assertPosition = async (id: string): Promise<void> => {
     const root = page.locator(`#${id}-ide`)
@@ -79,8 +80,10 @@ test('anchors Explorer menus to the owning embedded IDE after resizing and page 
     const treeBox = (await tree.boundingBox())!
     await tree.click({ button: 'right', position: { x: 80, y: treeBox.height - 5 } })
     await menu.getByRole('menuitem', { exact: true, name: 'New File...' }).click()
-    await expect(owner.locator('.Explorer input')).toBeVisible()
-    await expect(other.locator('.Explorer input')).toHaveCount(0)
+    const explorer = owner.locator('.Explorer input')
+    await expect(explorer).toBeVisible()
+    const explorer2 = other.locator('.Explorer input')
+    await expect(explorer2).toHaveCount(0)
     await page.keyboard.press('Escape')
   }
 })

@@ -6,18 +6,23 @@ test.describe.configure({ timeout: 90_000 })
 
 test('positions empty source actions next to the cursor in the embedded editor', async ({ page }) => {
   await page.goto('/extension-samples/hello-world/')
-  await expect(page.locator('body')).toHaveAttribute('data-playground-ready', 'true', { timeout: 30_000 })
+  const targetLocator = page.locator('body')
+  await expect(targetLocator).toHaveAttribute('data-playground-ready', 'true', { timeout: 30_000 })
 
   const assertSourceActionsPosition = async (rootId: string, clickEditor = true): Promise<void> => {
     const root = page.locator(`#${rootId}-ide`)
     const editor = root.locator('.Editor')
-    if (clickEditor) await editor.locator('.EditorRow').first().click()
+    if (clickEditor) await editor.locator('.EditorRow').nth(0).click()
     await focusEditor(page, rootId)
     await page.keyboard.press('ControlOrMeta+.')
 
     const actions = root.getByRole('listbox')
-    if (rootId === 'source') await expect(actions).toContainText('Organize Imports', { timeout: 30_000 })
-    else await expect(root.locator('.EditorMessageText')).toHaveText('No code actions available')
+    if (rootId === 'source') {
+      await expect(actions).toContainText('Organize Imports', { timeout: 30_000 })
+    } else {
+      const message = root.locator('.EditorMessageText')
+      await expect(message).toHaveText('No code actions available')
+    }
     const popupBox = await root.locator('.EditorMessage, .EditorSourceActions').boundingBox()
     const cursorBox = await editor.locator('.EditorCursor').boundingBox()
     expect(cursorBox).not.toBeNull()

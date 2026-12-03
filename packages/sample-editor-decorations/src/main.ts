@@ -15,7 +15,7 @@ const main = async (): Promise<void> => {
       if (languageId !== 'plaintext') return []
       return text.split('\n').flatMap((line, rowIndex) => {
         const type = markerTypes[line[0] ?? '']
-        return type ? [{ rowIndex, type }] : []
+        return type ? { rowIndex, type } : []
       })
     },
   })

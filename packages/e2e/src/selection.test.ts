@@ -11,7 +11,8 @@ const sourceSelections = async (page: Page): Promise<readonly number[]> => {
 
 test('double-click selection matches rendered source text', async ({ page }) => {
   await page.goto('/extension-samples/source-control-provider/')
-  await expect(page.locator('body')).toHaveAttribute('data-playground-ready', 'true', { timeout: 30_000 })
+  const targetLocator = page.locator('body')
+  await expect(targetLocator).toHaveAttribute('data-playground-ready', 'true', { timeout: 30_000 })
 
   const assertSelectionGeometry = async (expectedFontSize: string): Promise<void> => {
     const editor = page.locator('#source-ide .Editor')
@@ -51,7 +52,8 @@ test('double-click selection matches rendered source text', async ({ page }) => 
     globalThis.localStorage.setItem('settings', JSON.stringify(settings))
   })
   await page.reload()
-  await expect(page.locator('body')).toHaveAttribute('data-playground-ready', 'true', { timeout: 30_000 })
+  const targetLocator2 = page.locator('body')
+  await expect(targetLocator2).toHaveAttribute('data-playground-ready', 'true', { timeout: 30_000 })
   await assertSelectionGeometry('15px')
 
   await page.evaluate(() => {
@@ -60,6 +62,7 @@ test('double-click selection matches rendered source text', async ({ page }) => 
     globalThis.localStorage.setItem('settings', JSON.stringify(settings))
   })
   await page.reload()
-  await expect(page.locator('body')).toHaveAttribute('data-playground-ready', 'true', { timeout: 30_000 })
+  const targetLocator3 = page.locator('body')
+  await expect(targetLocator3).toHaveAttribute('data-playground-ready', 'true', { timeout: 30_000 })
   await assertSelectionGeometry('13px')
 })

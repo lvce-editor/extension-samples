@@ -73,7 +73,9 @@ const replayInputs = async (queued: readonly QueuedInput[], runtime: PlaygroundR
   }
 }
 
-/** Activate a build-time DOM snapshot without starting workers while it is read. */
+/**
+Activate a build-time DOM snapshot without starting workers while it is read.
+*/
 export const deferPlayground = (start: () => Promise<PlaygroundRuntime>): void => {
   const snapshot = document.querySelector<HTMLElement>('[data-playground-snapshot]')
   const live = document.querySelector<HTMLElement>('[data-playground-live]')

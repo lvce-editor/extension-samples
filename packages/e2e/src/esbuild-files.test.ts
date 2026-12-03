@@ -36,7 +36,8 @@ test('esbuild package and CLI entries are visible, authentic, and lazy', async (
     if (request.url().endsWith('/esbuild-bin')) binaryRequests.push(request.url())
   })
   await page.goto('/extension-samples/file-view-counter/')
-  await expect(page.locator('body')).toHaveAttribute('data-playground-ready', 'true', { timeout: 30_000 })
+  const targetLocator = page.locator('body')
+  await expect(targetLocator).toHaveAttribute('data-playground-ready', 'true', { timeout: 30_000 })
   const source = page.locator('#source-ide')
   await source.getByRole('treeitem', { exact: true, name: 'node_modules' }).click()
   await expect(source.getByRole('treeitem', { exact: true, name: 'esbuild' })).toBeVisible()
@@ -79,7 +80,8 @@ test('esbuild package and CLI entries are visible, authentic, and lazy', async (
 
 test('opens a native esbuild executable as text when requested', async ({ page }) => {
   await page.goto('/extension-samples/file-view-counter/')
-  await expect(page.locator('body')).toHaveAttribute('data-playground-ready', 'true', { timeout: 30_000 })
+  const targetLocator2 = page.locator('body')
+  await expect(targetLocator2).toHaveAttribute('data-playground-ready', 'true', { timeout: 30_000 })
 
   const source = page.locator('#source-ide')
   const bytes = await readFile(getEsbuildBinaryPath())
@@ -97,23 +99,26 @@ test('opens a native esbuild executable as text when requested', async ({ page }
     return
   }
   await source.getByRole('treeitem', { exact: true, name: 'node_modules' }).click()
-  await source.getByRole('treeitem', { exact: true, name: 'esbuild' }).first().click()
+  await source.getByRole('treeitem', { exact: true, name: 'esbuild' }).nth(0).click()
   await source.getByRole('treeitem', { exact: true, name: 'bin' }).click()
   await expect(source.getByRole('treeitem', { exact: true, name: 'esbuild' })).toHaveCount(2)
-  await source.getByRole('treeitem', { exact: true, name: 'esbuild' }).last().click()
+  await source.getByRole('treeitem', { exact: true, name: 'esbuild' }).nth(-1).click()
 
   const binaryContent = page.locator('.EditorContentBinary')
   await expect(binaryContent).toHaveText('The file is not displayed in the text editor because its contents are binary.Reopen with Text Editor')
   await expect(page.getByRole('button', { name: 'Retry' })).toHaveCount(0)
   await page.getByRole('button', { name: 'Reopen with Text Editor' }).click()
   await expect(binaryContent).toBeHidden()
-  await expect(source.locator('.EditorContent')).toBeVisible()
-  await expect(source.locator('.TabTitle').filter({ hasText: 'esbuild' })).toHaveCount(1)
+  const editorContent = source.locator('.EditorContent')
+  await expect(editorContent).toBeVisible()
+  const tabTitle = source.locator('.TabTitle').filter({ hasText: 'esbuild' })
+  await expect(tabTitle).toHaveCount(1)
 })
 
 test('playground packages declarations for the API virtual DOM exports', async ({ page }) => {
   await page.goto('/extension-samples/file-view-counter/')
-  await expect(page.locator('body')).toHaveAttribute('data-playground-ready', 'true', { timeout: 30_000 })
+  const targetLocator3 = page.locator('body')
+  await expect(targetLocator3).toHaveAttribute('data-playground-ready', 'true', { timeout: 30_000 })
 
   const apiDeclaration = await execute(page, 'FileSystem.readFile', `${root}/@lvce-editor/api/dist/index.d.ts`)
   const virtualDomWorkerDeclaration = await execute(page, 'FileSystem.readFile', `${root}/@lvce-editor/virtual-dom-worker/dist/parts/Main/Main.d.ts`)
@@ -126,7 +131,8 @@ test('playground packages declarations for the API virtual DOM exports', async (
 
 test('playground packages and opens authentic API runtime files', async ({ page }) => {
   await page.goto('/extension-samples/file-view-counter/')
-  await expect(page.locator('body')).toHaveAttribute('data-playground-ready', 'true', { timeout: 30_000 })
+  const targetLocator4 = page.locator('body')
+  await expect(targetLocator4).toHaveAttribute('data-playground-ready', 'true', { timeout: 30_000 })
   const source = page.locator('#source-ide')
   const apiRoot = dirname(dirname(buildRequire.resolve('@lvce-editor/api')))
   for (const path of ['dist/index.js', 'dist/parts/Activation/Activation.js']) {
@@ -140,10 +146,12 @@ test('playground packages and opens authentic API runtime files', async ({ page 
   await source.getByRole('treeitem', { description: `${root}/@lvce-editor/api/dist`, exact: true, name: 'dist' }).click()
   await source.getByRole('treeitem', { exact: true, name: 'index.js' }).click()
   await expect(source.getByRole('tab', { exact: true, name: 'index.js Close' })).toBeVisible()
-  await expect(source.locator('.Editor')).toContainText('export { activate }')
+  const editor2 = source.locator('.Editor')
+  await expect(editor2).toContainText('export { activate }')
   await source.getByRole('treeitem', { exact: true, name: 'parts' }).click()
   await source.getByRole('treeitem', { exact: true, name: 'Activation' }).click()
   await source.getByRole('treeitem', { exact: true, name: 'Activation.js' }).click()
   await expect(source.getByRole('tab', { exact: true, name: 'Activation.js Close' })).toBeVisible()
-  await expect(source.locator('.Editor')).toContainText('ExtensionManagementWorker')
+  const editor3 = source.locator('.Editor')
+  await expect(editor3).toContainText('ExtensionManagementWorker')
 })

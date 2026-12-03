@@ -44,7 +44,7 @@ const fetchJson = async <T>(url: string): Promise<T> => {
 const readIcons = (paths: readonly string[], files: Files): readonly string[] =>
   paths.map((path) => {
     const content = files[`/${path.replace(relativePathPrefix, '')}`]
-    if (typeof content !== 'string') throw new Error(`Missing icon: ${path}`)
+    if (typeof content !== 'string') throw new TypeError(`Missing icon: ${path}`)
     return content
   })
 
@@ -164,7 +164,9 @@ export const mountPlayground = async (
     if (stored && !Array.isArray(stored) && Object.entries(stored).every(([path, value]) => path.startsWith('/') && typeof value === 'string'))
       files = stored
   } catch {
-    /* A corrupt draft must not prevent opening the sample. */
+    /*
+    A corrupt draft must not prevent opening the sample.
+    */
   }
 
   // Existing drafts predate the sample formatting defaults; preserve their other package fields.
@@ -254,8 +256,7 @@ export const mountPlayground = async (
       workspaceUri,
     })
     const commands = ['Layout.hideTitleBar', 'Layout.showStatusBar']
-    if (id !== previewId || (sampleId !== 'source-control-provider' && sampleId !== 'sidebar-counter' && sampleId !== 'color-view'))
-      commands.push('Layout.hideActivityBar')
+    if (id !== previewId || !['source-control-provider', 'sidebar-counter', 'color-view'].includes(sampleId)) commands.push('Layout.hideActivityBar')
     commands.push('Layout.moveSideBarLeft', 'Layout.showSideBar')
     for (const command of commands) {
       await invoke('Application.execute', id, command)

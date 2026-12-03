@@ -19,4 +19,5 @@ export default {
       },
     ],
   },
+  workerIdleMemoryLimit: '512MB',
 }

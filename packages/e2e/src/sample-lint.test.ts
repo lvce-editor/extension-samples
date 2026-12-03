@@ -17,7 +17,8 @@ for (const sample of ['file-system-provider', 'source-control-provider']) {
   ]) {
     test(`${sample} reports ${rule} and clears it after undo`, async ({ page }) => {
       await page.goto(`/extension-samples/${sample}/`)
-      await expect(page.locator('body')).toHaveAttribute('data-playground-ready', 'true', { timeout: 30_000 })
+      const targetLocator = page.locator('body')
+      await expect(targetLocator).toHaveAttribute('data-playground-ready', 'true', { timeout: 30_000 })
       const sourceEditor = page.locator('#source-ide .Editor')
       const diagnostics = sourceEditor.locator('.LayerDiagnostics .DiagnosticError')
       await expect(diagnostics).toHaveCount(0)
@@ -25,7 +26,8 @@ for (const sample of ['file-system-provider', 'source-control-provider']) {
       await page.keyboard.press('ControlOrMeta+End')
       await page.keyboard.insertText(`\n${code}\n`)
       await expect(diagnostics).toHaveCount(1, { timeout: 20_000 })
-      await expect(page.locator('#preview-ide .DiagnosticError')).toHaveCount(0)
+      const diagnosticError = page.locator('#preview-ide .DiagnosticError')
+      await expect(diagnosticError).toHaveCount(0)
       await page.keyboard.press('ControlOrMeta+z')
       await expect(diagnostics).toHaveCount(0)
     })

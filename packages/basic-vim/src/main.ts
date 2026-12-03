@@ -38,7 +38,7 @@ const main = async (): Promise<void> => {
   const deleteWord = async (): Promise<void> => {
     const selections = (await executeCommand('GetActiveEditor.getSelections')) as readonly number[] | undefined
     const document = (await executeCommand('GetActiveEditor.getTextDocument')) as { readonly text: string } | undefined
-    if (!selections?.length || !document) return
+    if (!document || !selections?.length) return
     const [row, column] = selections
     if (row === undefined || column === undefined) return
     const character = document.text.split('\n')[row]?.[column]
