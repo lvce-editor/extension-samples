@@ -59,6 +59,7 @@ test('word count editors keep passive wheel listeners and scroll after rebuild a
           targetIds.set(this, targetId)
         }
         global.__extensionSamplesWheelRegistrations?.push({
+          // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- page code may pass null options at runtime (typeof null is 'object')
           passive: typeof options === 'object' && options?.passive === true,
           targetClass: this.className,
           targetId,

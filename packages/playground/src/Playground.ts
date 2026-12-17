@@ -420,6 +420,7 @@ export const mountPlayground = async (
         const started = performance.now()
         setStatus('Building…')
         const output = await getPreviewCode()
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- rebuild() can set requested again while getPreviewCode is awaited
         if (requested) continue
         const manifest = JSON.parse(files['/extension.json'])
         const icons = readIcons(manifest['source-control-icons'] || [], files)
@@ -503,6 +504,7 @@ export const mountPlayground = async (
           }
         }
         await visit('')
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- a concurrent read request can set readRequested while visit is awaited
         if (readRequested) continue
         const unchanged =
           Object.keys(snapshot).length === Object.keys(files).length && Object.entries(files).every(([path, content]) => snapshot[path] === content)

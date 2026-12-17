@@ -4,6 +4,10 @@ import { spawn } from 'node:child_process'
 import { once } from 'node:events'
 import Path from 'node:path'
 
+const latinSmallLetterEWithAcute = '\u{E9}'
+// Non-ASCII request id checks that Content-Length counts bytes, not characters.
+const completionId = `completion-${latinSmallLetterEWithAcute}`
+
 const contentLengthPattern = /Content-Length: (\d+)/
 
 const message = (value: unknown): string => {
@@ -27,7 +31,7 @@ test('native server answers initialize and completion, frames Unicode output in 
       message({ id: 1, jsonrpc: '2.0', method: 'initialize', params: {} }),
       message({ jsonrpc: '2.0', method: 'initialized', params: {} }),
       message({
-        id: 'completion-\u{E9}',
+        id: completionId,
         jsonrpc: '2.0',
         method: 'textDocument/completion',
         params: { position: { character: 0, line: 0 }, textDocument: { uri: 'file:///example.sproutlsp' } },
@@ -57,7 +61,7 @@ test('native server answers initialize and completion, frames Unicode output in 
         result: { capabilities: { completionProvider: {}, textDocumentSync: 1 }, serverInfo: { name: 'Sprout sample', version: '1.0.0' } },
       },
       {
-        id: 'completion-\u{E9}',
+        id: completionId,
         jsonrpc: '2.0',
         result: [{ detail: 'A completion from the Sprout language server', insertText: 'helloFromServer', kind: 6, label: 'helloFromServer' }],
       },

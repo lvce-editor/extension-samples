@@ -24,7 +24,7 @@ test('double-click selection matches rendered source text', async ({ page }) => 
     await page.evaluate(() => globalThis.document.fonts.ready)
     const geometry = await page.locator('#source-ide').evaluate((root) => {
       const row = root.querySelectorAll('.EditorRow')[5]
-      const token = [...row.querySelectorAll('.Token.VariableName')].find((element) => element.textContent?.trim() === 'workspaceRoot')!
+      const token = [...row.querySelectorAll('.Token.VariableName')].find((element) => element.textContent.trim() === 'workspaceRoot')!
       const selection = root.querySelector('.EditorSelection')!
       const range = root.ownerDocument.createRange()
       range.setStart(token.firstChild!, 0)
