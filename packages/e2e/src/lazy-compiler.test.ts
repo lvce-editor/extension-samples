@@ -63,7 +63,7 @@ test('loads the compiler on the first saved edit and restores edited drafts', as
   const source = page.locator('#source-ide .Editor')
   const preview = page.locator('#preview-ide .Editor')
   for (let revision = 1; revision <= 2; revision++) {
-    const existingCompiler = compilerWorkers()[0]
+    const existingCompiler = compilerWorkers().at(0)
     await source.locator('textarea').focus()
     await page.keyboard.press('ControlOrMeta+a')
     await page.keyboard.insertText(
