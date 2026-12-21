@@ -7,7 +7,7 @@ test('type definition resolves the annotated type after declarations move', () =
     uri: 'memfs:///example.txt',
   }
   const startOffset = document.text.indexOf('Color =')
-  expect(provideTypeDefinition(document, document.text.lastIndexOf('color') + 2)).toEqual({
+  expect(provideTypeDefinition(document, document.text.lastIndexOf('color') + 2)).toStrictEqual({
     endOffset: startOffset + 5,
     startOffset,
     uri: document.uri,

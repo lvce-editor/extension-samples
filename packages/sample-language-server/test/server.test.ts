@@ -54,7 +54,7 @@ test('native server answers initialize and completion, frames Unicode output in 
       responses.push(JSON.parse(body.toString()))
       output = output.subarray(end + 4 + length)
     }
-    expect(responses).toEqual([
+    expect(responses).toStrictEqual([
       {
         id: 1,
         jsonrpc: '2.0',

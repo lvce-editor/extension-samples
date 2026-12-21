@@ -2,22 +2,22 @@ import { expect, test } from '@jest/globals'
 import { initialLineState, tokenizeLine, TokenType } from '../src/tokenizeSprout.js'
 
 test('strings and comments keep keyword and numeric text inside their own tokens', () => {
-  expect(tokenizeLine('"let 42" // print 3', initialLineState)).toEqual({
+  expect(tokenizeLine('"let 42" // print 3', initialLineState)).toStrictEqual({
     state: 1,
     tokens: [TokenType.String, 8, TokenType.None, 1, TokenType.Comment, 10],
   })
 })
 
 test('keyword boundaries preserve ordinary names and account for the whole line', () => {
-  expect(tokenizeLine('letter = 12.5', initialLineState)).toEqual({
+  expect(tokenizeLine('letter = 12.5', initialLineState)).toStrictEqual({
     state: 1,
     tokens: [TokenType.None, 7, TokenType.Punctuation, 1, TokenType.None, 1, TokenType.Number, 4],
   })
-  expect(tokenizeLine('', initialLineState)).toEqual({ state: 1, tokens: [] })
+  expect(tokenizeLine('', initialLineState)).toStrictEqual({ state: 1, tokens: [] })
 })
 
 test('classifies keywords, both quote styles, punctuation, whitespace, and unsupported text', () => {
-  expect(tokenizeLine('let print true false = () 42 \'text\' "more" !', initialLineState)).toEqual({
+  expect(tokenizeLine('let print true false = () 42 \'text\' "more" !', initialLineState)).toStrictEqual({
     state: 1,
     tokens: [
       TokenType.Keyword,
@@ -60,7 +60,7 @@ test('classifies keywords, both quote styles, punctuation, whitespace, and unsup
       2,
     ],
   })
-  expect(tokenizeLine("'unterminated", initialLineState)).toEqual({
+  expect(tokenizeLine("'unterminated", initialLineState)).toStrictEqual({
     state: 1,
     tokens: [TokenType.None, 13],
   })
